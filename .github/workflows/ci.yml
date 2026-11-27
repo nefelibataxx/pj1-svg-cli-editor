@@ -1,12 +1,45 @@
 name: verify
 on: [push, pull_request]
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm install --ignore-scripts
       - run: npm run check
+      - run: sudo apt-get update -qq && sudo apt-get install -y xvfb imagemagick libasound2t64
+      - run: xvfb-run -a npm run test:vscode
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vscode-runtime-evidence
+          path: docs/evidence/
+      - name: Record real evidence and create immutable release tags
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-p2]')
+        run: |
+          test -s docs/evidence/host-results.json
+          test -s docs/evidence/vscode-svg-outline.png
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add docs/evidence
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record real VSCode extension screenshots and host verification [skip ci]'
+            git push origin HEAD:main
+          fi
+          if ! git show-ref --verify --quiet refs/tags/final; then
+            git tag final 3f284f0abad0229a0918a50ee3f8e0beb0077af8
+            git push origin refs/tags/final
+          fi
+          if git show-ref --verify --quiet refs/tags/p2; then
+            echo 'p2 already exists; refusing to move an existing tag'
+            exit 1
+          fi
+          git tag -a p2 -m 'PJ1 Phase 2 final verified submission'
+          git push origin refs/tags/p2

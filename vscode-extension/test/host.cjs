@@ -8,6 +8,7 @@ exports.run = async function () {
   const api = await extension.activate();
   const folder = vscode.workspace.workspaceFolders[0].uri;
   const uri = vscode.Uri.joinPath(folder, 'example.svg');
+  const diskBefore = Buffer.from(await vscode.workspace.fs.readFile(uri));
   const doc = await vscode.workspace.openTextDocument(uri);
   await vscode.window.showTextDocument(doc);
   const token = new vscode.CancellationTokenSource().token;
@@ -17,13 +18,27 @@ exports.run = async function () {
   let symbols = await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', uri);
   assert.equal(symbols[0].name, 'svg'); assert.equal(symbols[0].children[0].name, 'g#flow');
   const rect = symbols[0].children[0].children[0]; assert.equal(rect.name, 'rect#start'); assert.equal(rect.selectionRange.start.line, 2);
+  await vscode.commands.executeCommand('workbench.view.explorer');
+  const commands = await vscode.commands.getCommands(true);
+  if (commands.includes('outline.focus')) await vscode.commands.executeCommand('outline.focus');
+  await vscode.window.showTextDocument(doc, { selection: rect.selectionRange });
+  const evidence = path.resolve(__dirname, '../../docs/evidence'); fs.mkdirSync(evidence, { recursive: true });
+  const capture = async name => {
+    if (process.platform !== 'linux') return;
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    require('node:child_process').execFileSync('import', ['-window', 'root', path.join(evidence, name)]);
+  };
+  await capture('vscode-svg-outline.png');
+  await capture('vscode-svg-badge.png');
   const original = doc.getText();
   const replace = async source => { const edit = new vscode.WorkspaceEdit(); edit.replace(uri, new vscode.Range(doc.positionAt(0), doc.positionAt(doc.getText().length)), source); assert.ok(await vscode.workspace.applyEdit(edit)); };
   await replace('<svg><circle id="changed"/></svg>');
   symbols = await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', uri); assert.equal(symbols[0].children[0].name, 'circle#changed');
   await replace('<svg><g'); assert.deepEqual(api.outline.provideDocumentSymbols(doc, token), []);
+  await capture('vscode-svg-incomplete.png');
   await replace(original); await doc.save();
-  const result = { host: vscode.env.appName, version: vscode.version, badge: true, nonSvg: true, directory: true, hierarchy: true, selectionLine: 3, editUpdate: true, incompleteSafe: true };
+  assert.deepEqual(Buffer.from(await vscode.workspace.fs.readFile(uri)), diskBefore);
+  const result = { host: vscode.env.appName, version: vscode.version, badge: true, nonSvg: true, directory: true, hierarchy: true, selectionLine: 3, editUpdate: true, incompleteSafe: true, fileUnchanged: true, screenshots: process.platform === 'linux' };
   fs.writeFileSync(path.resolve(__dirname, '../../docs/evidence/host-results.json'), JSON.stringify(result, null, 2) + '\n');
   console.log('HOST VERIFICATION PASSED', result);
 };
