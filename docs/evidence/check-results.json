@@ -1,0 +1,53 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "passed": true,
+  "stages": [
+    {
+      "name": "strict types",
+      "command": [
+        "node",
+        "tools/typecheck.mjs"
+      ],
+      "status": 0
+    },
+    {
+      "name": "CLI, plugin, loader and compatibility tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/*.test.ts"
+      ],
+      "status": 0,
+      "tests": 56
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "node",
+        "tools/check-architecture.mjs"
+      ],
+      "status": 0
+    },
+    {
+      "name": "extension build",
+      "command": [
+        "node",
+        "tools/build-extension.mjs"
+      ],
+      "status": 0
+    },
+    {
+      "name": "extension parser tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "vscode-extension/test/*.test.cjs"
+      ],
+      "status": 0,
+      "tests": 4
+    }
+  ]
+}

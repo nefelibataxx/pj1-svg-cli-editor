@@ -8,7 +8,7 @@
     "cli": "node src/main.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "node tools/typecheck.mjs",
-    "check": "node tools/typecheck.mjs && node --test test/*.test.ts && node tools/check-architecture.mjs && node tools/build-extension.mjs && node --test vscode-extension/test/*.test.cjs",
+    "check": "node tools/check-all.mjs",
     "test:vscode": "node tools/build-extension.mjs && node tools/run-vscode-host.cjs",
     "demo": "node src/main.ts --script examples/flowchart.cli"
   },
