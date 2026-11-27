@@ -1,0 +1,15 @@
+{
+  "name": "pj1-svg-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "cli": "node src/main.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "node tools/typecheck.mjs",
+    "check": "node tools/typecheck.mjs && node --test test/*.test.ts && node tools/check-architecture.mjs",
+    "demo": "node src/main.ts --script examples/flowchart.cli"
+  },
+  "devDependencies": { "@types/node": "25.9.5", "typescript": "6.0.3" }
+}

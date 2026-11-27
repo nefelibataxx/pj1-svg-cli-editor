@@ -1,0 +1,29 @@
+@startuml
+top to bottom direction
+skinparam componentStyle rectangle
+package "CLI" as CLI
+package "Concrete Commands" as CMD
+package "Application / History / Store Port" as APP
+package "Domain / Composite" as DOMAIN
+package "Shape Factory" as FACTORY
+package "Pure Renderers" as VIEW
+package "SVG / Filesystem Adapter" as IO
+package "main.ts / composition root" as MAIN
+CLI --> CMD
+CLI --> APP
+CLI --> FACTORY
+CMD --> APP
+CMD --> DOMAIN
+CMD --> FACTORY
+CMD --> VIEW
+APP --> DOMAIN
+FACTORY --> DOMAIN
+VIEW --> DOMAIN
+IO --> APP
+IO --> DOMAIN
+IO --> FACTORY
+MAIN ..> CLI
+MAIN ..> IO
+MAIN ..> APP
+MAIN ..> FACTORY
+@enduml
