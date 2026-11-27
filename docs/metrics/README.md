@@ -1,12 +1,12 @@
 # 从 Git 历史生成的指标
 
-生成命令：`node tools/metrics.mjs final HEAD`。源码提交：0193e93857330604896be1c8e8dcd22d160063cb；基线：43cf4afffec0848af3fa2047f4187a9534d1659b。
+生成命令：`node tools/metrics.mjs final HEAD`。源码提交：79ae522cff5e8c9374bc66a8c86ee2d10c74422d；基线：43cf4afffec0848af3fa2047f4187a9534d1659b。
 
 | 分类 | 文件数 | 行数 | 圈复杂度总和 | 复杂度增量 |
 |---|---:|---:|---:|---:|
-| kernel | 45 → 27 | 807 → 686 | 370 → 349 | -21 |
-| assembly | 1 → 5 | 9 → 100 | 0 → 60 | 60 |
-| plugins | 0 → 28 | 0 → 373 | 0 → 118 | 118 |
+| kernel | 45 → 28 | 807 → 689 | 370 → 349 | -21 |
+| assembly | 1 → 5 | 9 → 109 | 0 → 61 | 61 |
+| plugins | 0 → 42 | 0 → 511 | 0 → 205 | 205 |
 | vscode | 0 → 5 | 0 → 74 | 0 → 25 | 25 |
 
 复杂度为逐函数 AST 计算的 McCabe 近似，条件规则见 report.json；不是第三方分析器的等价结果。依赖、声明、测试、构建产物排除；VSCode 独立列出，不加入 CLI 增量。
@@ -41,7 +41,21 @@
 | plugins/builtin-shapes/Rect.ts | plugins | 提供注册的扩展能力 (Rect) | 8 | 3 |
 | plugins/builtin-shapes/Text.ts | plugins | 提供注册的扩展能力 (Text) | 14 | 6 |
 | plugins/builtin-shapes/index.ts | plugins | 提供注册的扩展能力 (BuiltinShapesPlugin) | 18 | 6 |
-| src/api.ts | kernel | 组合或公开API (module) | 14 | 0 |
+| plugins/dir/DirCommand.ts | plugins | 提供注册的扩展能力 (DirCommand) | 15 | 10 |
+| plugins/dir/NodeDirectoryAccess.ts | plugins | 提供注册的扩展能力 (NodeDirectoryAccess) | 8 | 6 |
+| plugins/dir/index.ts | plugins | 提供注册的扩展能力 (DirPlugin) | 8 | 2 |
+| plugins/shape-box/Box.ts | plugins | 提供注册的扩展能力 (Box) | 16 | 23 |
+| plugins/shape-box/BoxAttributeHandler.ts | plugins | 提供注册的扩展能力 (BoxAttributeHandler) | 10 | 6 |
+| plugins/shape-box/BoxProvider.ts | plugins | 提供注册的扩展能力 (BoxProvider) | 17 | 6 |
+| plugins/shape-box/BoxRect.ts | plugins | 提供注册的扩展能力 (BoxRect) | 6 | 3 |
+| plugins/shape-box/BoxText.ts | plugins | 提供注册的扩展能力 (BoxText) | 9 | 6 |
+| plugins/shape-box/BoxTypeDecorator.ts | plugins | 提供注册的扩展能力 (BoxTypeDecorator) | 6 | 2 |
+| plugins/shape-box/index.ts | plugins | 提供注册的扩展能力 (ShapeBoxPlugin) | 10 | 3 |
+| plugins/stats/StatsCommand.ts | plugins | 提供注册的扩展能力 (StatsCommand) | 13 | 7 |
+| plugins/stats/index.ts | plugins | 提供注册的扩展能力 (StatsPlugin) | 3 | 1 |
+| plugins/tree-star/ModifiedStar.ts | plugins | 提供注册的扩展能力 (ModifiedStar) | 14 | 11 |
+| plugins/tree-star/index.ts | plugins | 提供注册的扩展能力 (TreeStarPlugin) | 3 | 1 |
+| src/api.ts | kernel | 组合或公开API (module) | 15 | 0 |
 | src/application/Arguments.ts | kernel | 执行用例、事务与历史 (Arguments) | 13 | 10 |
 | src/application/Command.ts | kernel | 执行用例、事务与历史 (Command) | 11 | 2 |
 | src/application/DocumentStore.ts | kernel | 执行用例、事务与历史 (DocumentStore) | 5 | 0 |
@@ -58,6 +72,7 @@
 | src/domain/SvgDocument.ts | kernel | 封装图形与文档不变量 (SvgDocument) | 100 | 67 |
 | src/extensions/AttributeHandler.ts | kernel | 公开扩展契约及注册调用 (module) | 7 | 0 |
 | src/extensions/BuiltinServices.ts | kernel | 公开扩展契约及注册调用 (module) | 10 | 0 |
+| src/extensions/DirectoryAccess.ts | kernel | 公开扩展契约及注册调用 (module) | 2 | 0 |
 | src/extensions/ExtensionRegistry.ts | kernel | 公开扩展契约及注册调用 (ExtensionRegistry) | 43 | 37 |
 | src/extensions/PluginContext.ts | kernel | 公开扩展契约及注册调用 (module) | 12 | 0 |
 | src/extensions/ShapeProvider.ts | kernel | 公开扩展契约及注册调用 (module) | 9 | 0 |
@@ -65,7 +80,7 @@
 | src/factory/ShapeFactory.ts | kernel | 按注册能力创建与读回图形 (ShapeFactory) | 23 | 12 |
 | src/host/PluginLoader.ts | assembly | 默认装配与插件加载校验 (PluginLoader) | 37 | 29 |
 | src/host/PluginRegistrar.ts | assembly | 默认装配与插件加载校验 (PluginRegistrar) | 25 | 20 |
-| src/host/codePlugins.ts | assembly | 默认装配与插件加载校验 (module) | 2 | 1 |
+| src/host/codePlugins.ts | assembly | 默认装配与插件加载校验 (module) | 11 | 2 |
 | src/host/createRuntime.ts | assembly | 默认装配与插件加载校验 (module) | 27 | 10 |
 | src/infrastructure/FileDocumentStore.ts | kernel | XML及文件系统适配 (FileDocumentStore) | 25 | 6 |
 | src/infrastructure/SvgCodec.ts | kernel | XML及文件系统适配 (SvgCodec) | 91 | 53 |

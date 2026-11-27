@@ -402,25 +402,25 @@
   },
   "after": {
     "ref": "HEAD",
-    "commit": "0193e93857330604896be1c8e8dcd22d160063cb",
+    "commit": "79ae522cff5e8c9374bc66a8c86ee2d10c74422d",
     "categories": {
       "kernel": {
-        "files": 27,
-        "lines": 686,
+        "files": 28,
+        "lines": 689,
         "functions": 176,
         "cyclomatic": 349
       },
       "assembly": {
         "files": 5,
-        "lines": 100,
-        "functions": 16,
-        "cyclomatic": 60
+        "lines": 109,
+        "functions": 17,
+        "cyclomatic": 61
       },
       "plugins": {
-        "files": 28,
-        "lines": 373,
-        "functions": 97,
-        "cyclomatic": 118
+        "files": 42,
+        "lines": 511,
+        "functions": 150,
+        "cyclomatic": 205
       },
       "vscode": {
         "files": 5,
@@ -655,9 +655,121 @@
         "responsibility": "提供注册的扩展能力 (BuiltinShapesPlugin)"
       },
       {
+        "file": "plugins/dir/DirCommand.ts",
+        "category": "plugins",
+        "lines": 15,
+        "functions": 6,
+        "cyclomatic": 10,
+        "responsibility": "提供注册的扩展能力 (DirCommand)"
+      },
+      {
+        "file": "plugins/dir/NodeDirectoryAccess.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (NodeDirectoryAccess)"
+      },
+      {
+        "file": "plugins/dir/index.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 2,
+        "cyclomatic": 2,
+        "responsibility": "提供注册的扩展能力 (DirPlugin)"
+      },
+      {
+        "file": "plugins/shape-box/Box.ts",
+        "category": "plugins",
+        "lines": 16,
+        "functions": 16,
+        "cyclomatic": 23,
+        "responsibility": "提供注册的扩展能力 (Box)"
+      },
+      {
+        "file": "plugins/shape-box/BoxAttributeHandler.ts",
+        "category": "plugins",
+        "lines": 10,
+        "functions": 2,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (BoxAttributeHandler)"
+      },
+      {
+        "file": "plugins/shape-box/BoxProvider.ts",
+        "category": "plugins",
+        "lines": 17,
+        "functions": 4,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (BoxProvider)"
+      },
+      {
+        "file": "plugins/shape-box/BoxRect.ts",
+        "category": "plugins",
+        "lines": 6,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (BoxRect)"
+      },
+      {
+        "file": "plugins/shape-box/BoxText.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 5,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (BoxText)"
+      },
+      {
+        "file": "plugins/shape-box/BoxTypeDecorator.ts",
+        "category": "plugins",
+        "lines": 6,
+        "functions": 1,
+        "cyclomatic": 2,
+        "responsibility": "提供注册的扩展能力 (BoxTypeDecorator)"
+      },
+      {
+        "file": "plugins/shape-box/index.ts",
+        "category": "plugins",
+        "lines": 10,
+        "functions": 1,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (ShapeBoxPlugin)"
+      },
+      {
+        "file": "plugins/stats/StatsCommand.ts",
+        "category": "plugins",
+        "lines": 13,
+        "functions": 3,
+        "cyclomatic": 7,
+        "responsibility": "提供注册的扩展能力 (StatsCommand)"
+      },
+      {
+        "file": "plugins/stats/index.ts",
+        "category": "plugins",
+        "lines": 3,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "提供注册的扩展能力 (StatsPlugin)"
+      },
+      {
+        "file": "plugins/tree-star/ModifiedStar.ts",
+        "category": "plugins",
+        "lines": 14,
+        "functions": 5,
+        "cyclomatic": 11,
+        "responsibility": "提供注册的扩展能力 (ModifiedStar)"
+      },
+      {
+        "file": "plugins/tree-star/index.ts",
+        "category": "plugins",
+        "lines": 3,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "提供注册的扩展能力 (TreeStarPlugin)"
+      },
+      {
         "file": "src/api.ts",
         "category": "kernel",
-        "lines": 14,
+        "lines": 15,
         "functions": 0,
         "cyclomatic": 0,
         "responsibility": "组合或公开API (module)"
@@ -791,6 +903,14 @@
         "responsibility": "公开扩展契约及注册调用 (module)"
       },
       {
+        "file": "src/extensions/DirectoryAccess.ts",
+        "category": "kernel",
+        "lines": 2,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
         "file": "src/extensions/ExtensionRegistry.ts",
         "category": "kernel",
         "lines": 43,
@@ -849,9 +969,9 @@
       {
         "file": "src/host/codePlugins.ts",
         "category": "assembly",
-        "lines": 2,
-        "functions": 1,
-        "cyclomatic": 1,
+        "lines": 11,
+        "functions": 2,
+        "cyclomatic": 2,
         "responsibility": "默认装配与插件加载校验 (module)"
       },
       {
