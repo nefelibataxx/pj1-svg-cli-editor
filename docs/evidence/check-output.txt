@@ -6,337 +6,337 @@ TAP version 13
 # Subtest: box provider, handler and decorator run independently of all other plugins
 ok 1 - box provider, handler and decorator run independently of all other plugins
   ---
-  duration_ms: 2.533017
+  duration_ms: 2.2259
   type: 'test'
   ...
 # Subtest: dir independently sorts directories, files, hidden and special entries without mutating input
 ok 2 - dir independently sorts directories, files, hidden and special entries without mutating input
   ---
-  duration_ms: 2.070771
+  duration_ms: 2.106
   type: 'test'
   ...
 # Subtest: dir adapter reads real files, hidden files and immediate subdirectories only
 ok 3 - dir adapter reads real files, hidden files and immediate subdirectories only
   ---
-  duration_ms: 1.070528
+  duration_ms: 13.9078
   type: 'test'
   ...
 # Subtest: no document; help, comments and blank input
 ok 4 - no document; help, comments and blank input
   ---
-  duration_ms: 3.002103
+  duration_ms: 4.4712
   type: 'test'
   ...
 # Subtest: rect: create, move, scale, undo/redo, delete
 ok 5 - rect: create, move, scale, undo/redo, delete
   ---
-  duration_ms: 3.692578
+  duration_ms: 3.5712
   type: 'test'
   ...
 # Subtest: circle: create, move, scale, undo/redo, delete
 ok 6 - circle: create, move, scale, undo/redo, delete
   ---
-  duration_ms: 2.46038
+  duration_ms: 0.9809
   type: 'test'
   ...
 # Subtest: ellipse: create, move, scale, undo/redo, delete
 ok 7 - ellipse: create, move, scale, undo/redo, delete
   ---
-  duration_ms: 0.610976
+  duration_ms: 0.9304
   type: 'test'
   ...
 # Subtest: line: create, move, scale, undo/redo, delete
 ok 8 - line: create, move, scale, undo/redo, delete
   ---
-  duration_ms: 1.00417
+  duration_ms: 0.9299
   type: 'test'
   ...
 # Subtest: text: create, move, scale, undo/redo, delete
 ok 9 - text: create, move, scale, undo/redo, delete
   ---
-  duration_ms: 0.636825
+  duration_ms: 0.8308
   type: 'test'
   ...
 # Subtest: nested composites move and scale each descendant once; group styling inherits
 ok 10 - nested composites move and scale each descendant once; group styling inherits
   ---
-  duration_ms: 10.418845
+  duration_ms: 10.8201
   type: 'test'
   ...
 # Subtest: group is one history unit and preserves source z-order rather than argument order
 ok 11 - group is one history unit and preserves source z-order rather than argument order
   ---
-  duration_ms: 2.034719
+  duration_ms: 2.4377
   type: 'test'
   ...
 # Subtest: cross-parent grouping extracts existing shapes without losing unselected siblings
 ok 12 - cross-parent grouping extracts existing shapes without losing unselected siblings
   ---
-  duration_ms: 1.15241
+  duration_ms: 1.0011
   type: 'test'
   ...
 # Subtest: ungroup nested container replaces its slot; top-level ungroup is rejected
 ok 13 - ungroup nested container replaces its slot; top-level ungroup is rejected
   ---
-  duration_ms: 2.382514
+  duration_ms: 1.1678
   type: 'test'
   ...
 # Subtest: front/back act only on siblings, and addto appends
 ok 14 - front/back act only on siblings, and addto appends
   ---
-  duration_ms: 2.130631
+  duration_ms: 0.7189
   type: 'test'
   ...
 # Subtest: cycle/duplicate selection detection, duplicate ids, and container errors are atomic
 ok 15 - cycle/duplicate selection detection, duplicate ids, and container errors are atomic
   ---
-  duration_ms: 1.660023
+  duration_ms: 1.0545
   type: 'test'
   ...
 # Subtest: invalid edits preserve document and redo stack; successful edit clears redo
 ok 16 - invalid edits preserve document and redo stack; successful edit clears redo
   ---
-  duration_ms: 1.785318
+  duration_ms: 1.3522
   type: 'test'
   ...
 # Subtest: recursive overflow rolls back earlier mutated siblings
 ok 17 - recursive overflow rolls back earlier mutated siblings
   ---
-  duration_ms: 1.433016
+  duration_ms: 0.3978
   type: 'test'
   ...
 # Subtest: geometry and shared style whitelist; text content and escaped quotes
 ok 18 - geometry and shared style whitelist; text content and escaped quotes
   ---
-  duration_ms: 2.634448
+  duration_ms: 1.1474
   type: 'test'
   ...
 # Subtest: queries preserve undo/redo and canvas query is not a history barrier
 ok 19 - queries preserve undo/redo and canvas query is not a history barrier
   ---
-  duration_ms: 1.188433
+  duration_ms: 1.0033
   type: 'test'
   ...
 # Subtest: init 100 200 blocks undo and redo until a successful edit
 ok 20 - init 100 200 blocks undo and redo until a successful edit
   ---
-  duration_ms: 0.344721
+  duration_ms: 0.4852
   type: 'test'
   ...
 # Subtest: save "my file.svg" blocks undo and redo until a successful edit
 ok 21 - save "my file.svg" blocks undo and redo until a successful edit
   ---
-  duration_ms: 0.973303
+  duration_ms: 0.47
   type: 'test'
   ...
 # Subtest: canvas 100 200 blocks undo and redo until a successful edit
 ok 22 - canvas 100 200 blocks undo and redo until a successful edit
   ---
-  duration_ms: 0.436247
+  duration_ms: 0.2063
   type: 'test'
   ...
 # Subtest: read source.svg blocks undo and redo until a successful edit
 ok 23 - read source.svg blocks undo and redo until a successful edit
   ---
-  duration_ms: 2.780664
+  duration_ms: 2.0643
   type: 'test'
   ...
 # Subtest: failed IO and invalid canvas/init preserve state, path and history
 ok 24 - failed IO and invalid canvas/init preserve state, path and history
   ---
-  duration_ms: 0.430379
+  duration_ms: 0.4179
   type: 'test'
   ...
 # Subtest: arity, unknown commands, IDs are case sensitive
 ok 25 - arity, unknown commands, IDs are case sensitive
   ---
-  duration_ms: 0.942368
+  duration_ms: 0.4699
   type: 'test'
   ...
 # Subtest: box attributes are single undo units; protected children, nesting, conflicts and readback
 ok 26 - box attributes are single undo units; protected children, nesting, conflicts and readback
   ---
-  duration_ms: 28.482021
+  duration_ms: 31.6044
   type: 'test'
   ...
 # Subtest: attribute fallback, conflicting handlers, partial failure and handles purity preserve history
 ok 27 - attribute fallback, conflicting handlers, partial failure and handles purity preserve history
   ---
-  duration_ms: 2.650882
+  duration_ms: 3.6103
   type: 'test'
   ...
 # Subtest: dir before init and after success/failure preserves document, dirty baseline, cwd and redo
 ok 28 - dir before init and after success/failure preserves document, dirty baseline, cwd and redo
   ---
-  duration_ms: 1.154733
+  duration_ms: 2.027
   type: 'test'
   ...
 # Subtest: optional commands and labels disappear when disabled; tree without decorators matches baseline
 ok 29 - optional commands and labels disappear when disabled; tree without decorators matches baseline
   ---
-  duration_ms: 6.315808
+  duration_ms: 17.4543
   type: 'test'
   ...
 # Subtest: shape, command and decorator contract violations report errors without publishing mutations
 ok 30 - shape, command and decorator contract violations report errors without publishing mutations
   ---
-  duration_ms: 1.427768
+  duration_ms: 1.7642
   type: 'test'
   ...
 # Subtest: loader failure formats, rollback, continuation, options, disabled and invalid configuration
 ok 31 - loader failure formats, rollback, continuation, options, disabled and invalid configuration
   ---
-  duration_ms: 16.038351
+  duration_ms: 118.3117
   type: 'test'
   ...
 # Subtest: modified-star owns its baseline, marks new nodes and ancestors, and clears at saved content
 ok 32 - modified-star owns its baseline, marks new nodes and ancestors, and clears at saved content
   ---
-  duration_ms: 6.695321
+  duration_ms: 2.4799
   type: 'test'
   ...
 # Subtest: stats independently counts nested and empty containers, in first-leaf appearance order
 ok 33 - stats independently counts nested and empty containers, in first-leaf appearance order
   ---
-  duration_ms: 3.421846
+  duration_ms: 1.9693
   type: 'test'
   ...
 # Subtest: external fixture assigns IDs, reserves future explicit IDs and counts elements
 ok 34 - external fixture assigns IDs, reserves future explicit IDs and counts elements
   ---
-  duration_ms: 6.983439
+  duration_ms: 6.1589
   type: 'test'
   ...
 # Subtest: all six types, nesting, Unicode, XML escaping and empty text survive roundtrip
 ok 35 - all six types, nesting, Unicode, XML escaping and empty text survive roundtrip
   ---
-  duration_ms: 9.786207
+  duration_ms: 10.9028
   type: 'test'
   ...
 # Subtest: nested translate and uniform scale normalize geometry in SVG order
 ok 36 - nested translate and uniform scale normalize geometry in SVG order
   ---
-  duration_ms: 0.688
+  duration_ms: 0.8033
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><rect id="x"/><circle id="x"/></svg>
 ok 37 - invalid or unsupported SVG is rejected atomically: <svg><rect id="x"/><circle id="x"/></svg>
   ---
-  duration_ms: 0.979684
+  duration_ms: 1.1846
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><g></svg>
 ok 38 - invalid or unsupported SVG is rejected atomically: <svg><g></svg>
   ---
-  duration_ms: 0.50545
+  duration_ms: 0.489
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <html/>
 ok 39 - invalid or unsupported SVG is rejected atomically: <html/>
   ---
-  duration_ms: 0.32335
+  duration_ms: 0.4419
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg/><svg/>
 ok 40 - invalid or unsupported SVG is rejected atomically: <svg/><svg/>
   ---
-  duration_ms: 0.23637
+  duration_ms: 0.389
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <!DOCTYPE svg [<!ENTITY custom "bad">]><svg/>
 ok 41 - invalid or unsupported SVG is rejected atomically: <!DOCTYPE svg [<!ENTITY custom "bad">]><svg/>
   ---
-  duration_ms: 0.227047
+  duration_ms: 0.3855
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><path id="p" d="M0 0"/></svg>
 ok 42 - invalid or unsupported SVG is rejected atomically: <svg><path id="p" d="M0 0"/></svg>
   ---
-  duration_ms: 0.526561
+  duration_ms: 0.5696
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><text><tspan>nested</tspan></text></svg>
 ok 43 - invalid or unsupported SVG is rejected atomically: <svg><text><tspan>nested</tspan></text></svg>
   ---
-  duration_ms: 0.367004
+  duration_ms: 0.7012
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><circle r="-1"/></svg>
 ok 44 - invalid or unsupported SVG is rejected atomically: <svg><circle r="-1"/></svg>
   ---
-  duration_ms: 0.254608
+  duration_ms: 0.3707
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg width="10%"/>
 ok 45 - invalid or unsupported SVG is rejected atomically: <svg width="10%"/>
   ---
-  duration_ms: 0.199716
+  duration_ms: 0.274
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><g transform="rotate(30)"/></svg>
 ok 46 - invalid or unsupported SVG is rejected atomically: <svg><g transform="rotate(30)"/></svg>
   ---
-  duration_ms: 0.218574
+  duration_ms: 0.2421
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><g transform="scale(2,3)"/></svg>
 ok 47 - invalid or unsupported SVG is rejected atomically: <svg><g transform="scale(2,3)"/></svg>
   ---
-  duration_ms: 0.232014
+  duration_ms: 0.243
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><rect x="NaN"/></svg>
 ok 48 - invalid or unsupported SVG is rejected atomically: <svg><rect x="NaN"/></svg>
   ---
-  duration_ms: 0.251964
+  duration_ms: 0.1983
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><rect id=""/></svg>
 ok 49 - invalid or unsupported SVG is rejected atomically: <svg><rect id=""/></svg>
   ---
-  duration_ms: 0.277842
+  duration_ms: 0.2255
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg><text>&unresolved;</text></svg>
 ok 50 - invalid or unsupported SVG is rejected atomically: <svg><text>&unresolved;</text></svg>
   ---
-  duration_ms: 0.755321
+  duration_ms: 0.1927
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg xmlns="urn:wrong"/>
 ok 51 - invalid or unsupported SVG is rejected atomically: <svg xmlns="urn:wrong"/>
   ---
-  duration_ms: 0.167589
+  duration_ms: 1.009
   type: 'test'
   ...
 # Subtest: invalid or unsupported SVG is rejected atomically: <svg viewBox="0 0 -1 4"/>
 ok 52 - invalid or unsupported SVG is rejected atomically: <svg viewBox="0 0 -1 4"/>
   ---
-  duration_ms: 0.228059
+  duration_ms: 0.4202
   type: 'test'
   ...
 # Subtest: real file IO, default save path, overwriting target, and IO failures
 ok 53 - real file IO, default save path, overwriting target, and IO failures
   ---
-  duration_ms: 2.946902
+  duration_ms: 22.4741
   type: 'test'
   ...
 # Subtest: CLI subprocess handles stdin, stderr, error exit code and continued input
 ok 54 - CLI subprocess handles stdin, stderr, error exit code and continued input
   ---
-  duration_ms: 177.321138
+  duration_ms: 305.9426
   type: 'test'
   ...
 # Subtest: script replay runs the supplied flowchart example
 ok 55 - script replay runs the supplied flowchart example
   ---
-  duration_ms: 179.236489
+  duration_ms: 328.1496
   type: 'test'
   ...
 # Subtest: git baseline, dual assembly and historical plugin proofs execute byte-identical sessions
 ok 56 - git baseline, dual assembly and historical plugin proofs execute byte-identical sessions
   ---
-  duration_ms: 2198.85982
+  duration_ms: 26725.6566
   type: 'test'
   ...
 1..56
@@ -347,10 +347,10 @@ ok 56 - git baseline, dual assembly and historical plugin proofs execute byte-id
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2817.224217
+# duration_ms 27307.3798
 
 $ node tools/check-architecture.mjs
-Architecture OK: 75 runtime TS files, 197 imports; private kernel/plugin and cross-plugin boundaries checked.
+Architecture OK: 81 runtime TS files, 203 imports; private kernel/plugin and cross-plugin boundaries checked.
 
 $ node tools/build-extension.mjs
 VSCode extension compiled (strict).
@@ -360,25 +360,25 @@ TAP version 13
 # Subtest: nested groups, anonymous nodes and exact selection/full ranges
 ok 1 - nested groups, anonymous nodes and exact selection/full ranges
   ---
-  duration_ms: 3.021372
+  duration_ms: 2.874
   type: 'test'
   ...
 # Subtest: fresh content is parsed after edits, with no stale symbols
 ok 2 - fresh content is parsed after edits, with no stale symbols
   ---
-  duration_ms: 0.33718
+  duration_ms: 0.3445
   type: 'test'
   ...
 # Subtest: incomplete XML, mismatches, multiple roots and unsafe entities clear outline
 ok 3 - incomplete XML, mismatches, multiple roots and unsafe entities clear outline
   ---
-  duration_ms: 0.652949
+  duration_ms: 0.5764
   type: 'test'
   ...
 # Subtest: comments, CDATA, quoted angle brackets and entity-encoded IDs
 ok 4 - comments, CDATA, quoted angle brackets and entity-encoded IDs
   ---
-  duration_ms: 0.329249
+  duration_ms: 0.3301
   type: 'test'
   ...
 1..4
@@ -389,4 +389,4 @@ ok 4 - comments, CDATA, quoted angle brackets and entity-encoded IDs
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 58.143825
+# duration_ms 158.0916

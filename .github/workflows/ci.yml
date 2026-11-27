@@ -16,6 +16,12 @@ jobs:
       - run: npm run check
       - run: sudo apt-get update -qq && sudo apt-get install -y xvfb imagemagick libasound2t64
       - run: xvfb-run -a npm run test:vscode
+      - name: Make the review screenshot accessible to text-only artifact clients
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-p2]')
+        run: node -e "const fs=require('fs');fs.writeFileSync('docs/evidence/vscode-preview.base64.txt',fs.readFileSync('docs/evidence/vscode-svg-outline.png').toString('base64'))"
+      - name: Remove the temporary screenshot transport copy from the release snapshot
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-p2]')
+        run: node -e "require('fs').rmSync('docs/evidence/vscode-preview.base64.txt',{force:true})"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -9,7 +9,7 @@ for (const root of ['src','plugins']) {
     const file=path.join(root,relative), source=fs.readFileSync(file,'utf8'); count++;
     const classes=[...source.matchAll(/export\s+(?:default\s+)?(?:abstract\s+)?class\s+(\w+)/g)].map(m=>m[1]);
     assert.ok(classes.length<=1,`${file}: multiple classes`);
-    if(classes.length && path.basename(file)!=='index.ts') assert.equal(path.basename(file,'.ts'),classes[0],`${file}: class/file mismatch`);
+    if(classes.length) assert.equal(path.basename(file,'.ts'),classes[0],`${file}: class/file mismatch`);
     const module=relative.split(/[\\/]/)[0];
     if(root==='src' && !['host','main.ts','api.ts'].includes(module)) {
       assert.doesNotMatch(source,/plugins\//,`${file}: kernel references plugins`);
