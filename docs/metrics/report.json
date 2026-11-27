@@ -402,7 +402,7 @@
   },
   "after": {
     "ref": "HEAD",
-    "commit": "89b66ec64a75456617dec633d3390f909465882e",
+    "commit": "fe023cec163f6e91a1a96d1f7e4590243c5fea28",
     "categories": {
       "kernel": {
         "files": 28,
@@ -417,8 +417,8 @@
         "cyclomatic": 61
       },
       "plugins": {
-        "files": 42,
-        "lines": 511,
+        "files": 48,
+        "lines": 517,
         "functions": 150,
         "cyclomatic": 205
       },
@@ -445,6 +445,14 @@
         "functions": 3,
         "cyclomatic": 3,
         "responsibility": "提供注册的扩展能力 (BackCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/BuiltinCommandsPlugin.ts",
+        "category": "plugins",
+        "lines": 45,
+        "functions": 2,
+        "cyclomatic": 2,
+        "responsibility": "提供注册的扩展能力 (BuiltinCommandsPlugin)"
       },
       {
         "file": "plugins/builtin-commands/CanvasCommand.ts",
@@ -585,10 +593,18 @@
       {
         "file": "plugins/builtin-commands/index.ts",
         "category": "plugins",
-        "lines": 45,
-        "functions": 2,
-        "cyclomatic": 2,
-        "responsibility": "提供注册的扩展能力 (BuiltinCommandsPlugin)"
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
+      },
+      {
+        "file": "plugins/builtin-shapes/BuiltinShapesPlugin.ts",
+        "category": "plugins",
+        "lines": 18,
+        "functions": 6,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (BuiltinShapesPlugin)"
       },
       {
         "file": "plugins/builtin-shapes/Circle.ts",
@@ -649,10 +665,10 @@
       {
         "file": "plugins/builtin-shapes/index.ts",
         "category": "plugins",
-        "lines": 18,
-        "functions": 6,
-        "cyclomatic": 6,
-        "responsibility": "提供注册的扩展能力 (BuiltinShapesPlugin)"
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
       },
       {
         "file": "plugins/dir/DirCommand.ts",
@@ -661,6 +677,14 @@
         "functions": 6,
         "cyclomatic": 10,
         "responsibility": "提供注册的扩展能力 (DirCommand)"
+      },
+      {
+        "file": "plugins/dir/DirPlugin.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 2,
+        "cyclomatic": 2,
+        "responsibility": "提供注册的扩展能力 (DirPlugin)"
       },
       {
         "file": "plugins/dir/NodeDirectoryAccess.ts",
@@ -673,10 +697,10 @@
       {
         "file": "plugins/dir/index.ts",
         "category": "plugins",
-        "lines": 8,
-        "functions": 2,
-        "cyclomatic": 2,
-        "responsibility": "提供注册的扩展能力 (DirPlugin)"
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
       },
       {
         "file": "plugins/shape-box/Box.ts",
@@ -727,12 +751,20 @@
         "responsibility": "提供注册的扩展能力 (BoxTypeDecorator)"
       },
       {
-        "file": "plugins/shape-box/index.ts",
+        "file": "plugins/shape-box/ShapeBoxPlugin.ts",
         "category": "plugins",
         "lines": 10,
         "functions": 1,
         "cyclomatic": 3,
         "responsibility": "提供注册的扩展能力 (ShapeBoxPlugin)"
+      },
+      {
+        "file": "plugins/shape-box/index.ts",
+        "category": "plugins",
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
       },
       {
         "file": "plugins/stats/StatsCommand.ts",
@@ -743,12 +775,20 @@
         "responsibility": "提供注册的扩展能力 (StatsCommand)"
       },
       {
-        "file": "plugins/stats/index.ts",
+        "file": "plugins/stats/StatsPlugin.ts",
         "category": "plugins",
         "lines": 3,
         "functions": 1,
         "cyclomatic": 1,
         "responsibility": "提供注册的扩展能力 (StatsPlugin)"
+      },
+      {
+        "file": "plugins/stats/index.ts",
+        "category": "plugins",
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
       },
       {
         "file": "plugins/tree-star/ModifiedStar.ts",
@@ -759,12 +799,20 @@
         "responsibility": "提供注册的扩展能力 (ModifiedStar)"
       },
       {
-        "file": "plugins/tree-star/index.ts",
+        "file": "plugins/tree-star/TreeStarPlugin.ts",
         "category": "plugins",
         "lines": 3,
         "functions": 1,
         "cyclomatic": 1,
         "responsibility": "提供注册的扩展能力 (TreeStarPlugin)"
+      },
+      {
+        "file": "plugins/tree-star/index.ts",
+        "category": "plugins",
+        "lines": 1,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "提供注册的扩展能力 (module)"
       },
       {
         "file": "src/api.ts",

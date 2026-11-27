@@ -1,12 +1,12 @@
 # 从 Git 历史生成的指标
 
-生成命令：`node tools/metrics.mjs final HEAD`。源码提交：89b66ec64a75456617dec633d3390f909465882e；基线：3f284f0abad0229a0918a50ee3f8e0beb0077af8。
+生成命令：`node tools/metrics.mjs final HEAD`。源码提交：fe023cec163f6e91a1a96d1f7e4590243c5fea28；基线：3f284f0abad0229a0918a50ee3f8e0beb0077af8。
 
 | 分类 | 文件数 | 行数 | 圈复杂度总和 | 复杂度增量 |
 |---|---:|---:|---:|---:|
 | kernel | 45 → 28 | 807 → 689 | 370 → 349 | -21 |
 | assembly | 1 → 5 | 9 → 109 | 0 → 61 | 61 |
-| plugins | 0 → 42 | 0 → 511 | 0 → 205 | 205 |
+| plugins | 0 → 48 | 0 → 517 | 0 → 205 | 205 |
 | vscode | 0 → 5 | 0 → 74 | 0 → 25 | 25 |
 
 复杂度为逐函数 AST 计算的 McCabe 近似，条件规则见 report.json；不是第三方分析器的等价结果。依赖、声明、测试、构建产物排除；VSCode 独立列出，不加入 CLI 增量。
@@ -15,6 +15,7 @@
 |---|---|---|---:|---:|
 | plugins/builtin-commands/AddToCommand.ts | plugins | 提供注册的扩展能力 (AddToCommand) | 11 | 3 |
 | plugins/builtin-commands/BackCommand.ts | plugins | 提供注册的扩展能力 (BackCommand) | 11 | 3 |
+| plugins/builtin-commands/BuiltinCommandsPlugin.ts | plugins | 提供注册的扩展能力 (BuiltinCommandsPlugin) | 45 | 2 |
 | plugins/builtin-commands/CanvasCommand.ts | plugins | 提供注册的扩展能力 (CanvasCommand) | 9 | 4 |
 | plugins/builtin-commands/CreateCommand.ts | plugins | 提供注册的扩展能力 (CreateCommand) | 20 | 8 |
 | plugins/builtin-commands/DeleteCommand.ts | plugins | 提供注册的扩展能力 (DeleteCommand) | 11 | 3 |
@@ -32,7 +33,8 @@
 | plugins/builtin-commands/TreeCommand.ts | plugins | 提供注册的扩展能力 (TreeCommand) | 12 | 4 |
 | plugins/builtin-commands/UndoCommand.ts | plugins | 提供注册的扩展能力 (UndoCommand) | 9 | 3 |
 | plugins/builtin-commands/UngroupCommand.ts | plugins | 提供注册的扩展能力 (UngroupCommand) | 11 | 3 |
-| plugins/builtin-commands/index.ts | plugins | 提供注册的扩展能力 (BuiltinCommandsPlugin) | 45 | 2 |
+| plugins/builtin-commands/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
+| plugins/builtin-shapes/BuiltinShapesPlugin.ts | plugins | 提供注册的扩展能力 (BuiltinShapesPlugin) | 18 | 6 |
 | plugins/builtin-shapes/Circle.ts | plugins | 提供注册的扩展能力 (Circle) | 8 | 3 |
 | plugins/builtin-shapes/Ellipse.ts | plugins | 提供注册的扩展能力 (Ellipse) | 8 | 3 |
 | plugins/builtin-shapes/GroupProvider.ts | plugins | 提供注册的扩展能力 (GroupProvider) | 11 | 6 |
@@ -40,21 +42,25 @@
 | plugins/builtin-shapes/PrimitiveProvider.ts | plugins | 提供注册的扩展能力 (PrimitiveProvider) | 24 | 16 |
 | plugins/builtin-shapes/Rect.ts | plugins | 提供注册的扩展能力 (Rect) | 8 | 3 |
 | plugins/builtin-shapes/Text.ts | plugins | 提供注册的扩展能力 (Text) | 14 | 6 |
-| plugins/builtin-shapes/index.ts | plugins | 提供注册的扩展能力 (BuiltinShapesPlugin) | 18 | 6 |
+| plugins/builtin-shapes/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
 | plugins/dir/DirCommand.ts | plugins | 提供注册的扩展能力 (DirCommand) | 15 | 10 |
+| plugins/dir/DirPlugin.ts | plugins | 提供注册的扩展能力 (DirPlugin) | 8 | 2 |
 | plugins/dir/NodeDirectoryAccess.ts | plugins | 提供注册的扩展能力 (NodeDirectoryAccess) | 8 | 6 |
-| plugins/dir/index.ts | plugins | 提供注册的扩展能力 (DirPlugin) | 8 | 2 |
+| plugins/dir/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
 | plugins/shape-box/Box.ts | plugins | 提供注册的扩展能力 (Box) | 16 | 23 |
 | plugins/shape-box/BoxAttributeHandler.ts | plugins | 提供注册的扩展能力 (BoxAttributeHandler) | 10 | 6 |
 | plugins/shape-box/BoxProvider.ts | plugins | 提供注册的扩展能力 (BoxProvider) | 17 | 6 |
 | plugins/shape-box/BoxRect.ts | plugins | 提供注册的扩展能力 (BoxRect) | 6 | 3 |
 | plugins/shape-box/BoxText.ts | plugins | 提供注册的扩展能力 (BoxText) | 9 | 6 |
 | plugins/shape-box/BoxTypeDecorator.ts | plugins | 提供注册的扩展能力 (BoxTypeDecorator) | 6 | 2 |
-| plugins/shape-box/index.ts | plugins | 提供注册的扩展能力 (ShapeBoxPlugin) | 10 | 3 |
+| plugins/shape-box/ShapeBoxPlugin.ts | plugins | 提供注册的扩展能力 (ShapeBoxPlugin) | 10 | 3 |
+| plugins/shape-box/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
 | plugins/stats/StatsCommand.ts | plugins | 提供注册的扩展能力 (StatsCommand) | 13 | 7 |
-| plugins/stats/index.ts | plugins | 提供注册的扩展能力 (StatsPlugin) | 3 | 1 |
+| plugins/stats/StatsPlugin.ts | plugins | 提供注册的扩展能力 (StatsPlugin) | 3 | 1 |
+| plugins/stats/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
 | plugins/tree-star/ModifiedStar.ts | plugins | 提供注册的扩展能力 (ModifiedStar) | 14 | 11 |
-| plugins/tree-star/index.ts | plugins | 提供注册的扩展能力 (TreeStarPlugin) | 3 | 1 |
+| plugins/tree-star/TreeStarPlugin.ts | plugins | 提供注册的扩展能力 (TreeStarPlugin) | 3 | 1 |
+| plugins/tree-star/index.ts | plugins | 提供注册的扩展能力 (module) | 1 | 0 |
 | src/api.ts | kernel | 组合或公开API (module) | 15 | 0 |
 | src/application/Arguments.ts | kernel | 执行用例、事务与历史 (Arguments) | 13 | 10 |
 | src/application/Command.ts | kernel | 执行用例、事务与历史 (Command) | 11 | 2 |
