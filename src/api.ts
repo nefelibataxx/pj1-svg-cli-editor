@@ -12,3 +12,4 @@ export type { AttributeHandler } from './extensions/AttributeHandler.ts';
 export type { TreeDecorator, TreeContext } from './extensions/TreeDecorator.ts';
 export type { Plugin, PluginContext, PluginManifest } from './extensions/PluginContext.ts';
 export type { BuiltinServices, ShapeCreation } from './extensions/BuiltinServices.ts';
+export type { DirectoryAccess, DirectoryEntry } from './extensions/DirectoryAccess.ts';
