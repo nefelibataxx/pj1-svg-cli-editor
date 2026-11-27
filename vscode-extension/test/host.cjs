@@ -38,7 +38,11 @@ exports.run = async function () {
   await capture('vscode-svg-incomplete.png');
   await replace(original); await doc.save();
   assert.deepEqual(Buffer.from(await vscode.workspace.fs.readFile(uri)), diskBefore);
-  const result = { host: vscode.env.appName, version: vscode.version, badge: true, nonSvg: true, directory: true, hierarchy: true, selectionLine: 3, editUpdate: true, incompleteSafe: true, fileUnchanged: true, screenshots: process.platform === 'linux' };
+  const images = process.platform === 'linux' ? Object.fromEntries(['vscode-svg-outline.png','vscode-svg-badge.png','vscode-svg-incomplete.png'].map(name => {
+    const bytes = fs.readFileSync(path.join(evidence, name));
+    return [name, { bytes: bytes.length, sha256: require('node:crypto').createHash('sha256').update(bytes).digest('hex') }];
+  })) : {};
+  const result = { host: vscode.env.appName, version: vscode.version, platform: process.platform, runId: process.env.GITHUB_RUN_ID ?? null, sourceCommit: process.env.GITHUB_SHA ?? null, badge: true, nonSvg: true, directory: true, hierarchy: true, selectionLine: 3, editUpdate: true, incompleteSafe: true, fileUnchanged: true, screenshots: process.platform === 'linux', images };
   fs.writeFileSync(path.resolve(__dirname, '../../docs/evidence/host-results.json'), JSON.stringify(result, null, 2) + '\n');
   console.log('HOST VERIFICATION PASSED', result);
 };
