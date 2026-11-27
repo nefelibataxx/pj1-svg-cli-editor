@@ -1,0 +1,46 @@
+[DIR]  assets
+[DIR]  docs
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  flowchart-box.svg
+[FILE]  other.svg
+[FILE]  package.json
+canvas 800x600 created
+g#empty created
+rect#r created
+text#t created
+g#g2 created with 2 children
+rect: 1  text: 1  (total 2, containers 2)
+[DIR]  assets
+[DIR]  docs
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  flowchart-box.svg
+[FILE]  other.svg
+[FILE]  package.json
+g#g2 moved by (2,3)
+undone: g#g2 moved by (2,3)
+[DIR]  assets
+[DIR]  docs
+[FILE]  .hidden
+[FILE]  demo.svg
+[FILE]  flowchart-box.svg
+[FILE]  other.svg
+[FILE]  package.json
+redone: g#g2 moved by (2,3)
+rect: 1  text: 1  (total 2, containers 2)
+init [w h] | read <file.svg> | save [file.svg] | canvas [w h]
+create rect <id> <x> <y> <w> <h> [fill] [in <containerId>]
+create circle <id> <cx> <cy> <r> [fill] [in <containerId>]
+create ellipse <id> <cx> <cy> <rx> <ry> [fill] [in <containerId>]
+create line <id> <x1> <y1> <x2> <y2> [stroke] [in <containerId>]
+create text <id> <x> <y> "content" [in <containerId>]
+create g <id> [in <containerId>]
+delete <id> | move <id> <dx> <dy> | scale <id> <factor>
+set <id> <attr> <value> (fill/stroke/stroke-width; geometry; text content)
+group <newGid> <id1> [id2 ...] | ungroup <gid> | addto <gid> <id>
+front <id> | back <id> | tree [id] | show <id> | help | undo | redo
+Double-quote arguments containing spaces; escape quotes with \". Lines beginning with # are comments.
+Ctrl+D / Ctrl+Z then Enter: end input. --script <file>: replay commands.
+stats — count leaves by first appearance, and containers
+dir — list the current working directory (no arguments)

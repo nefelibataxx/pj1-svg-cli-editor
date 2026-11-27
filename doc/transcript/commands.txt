@@ -1,0 +1,15 @@
+# Fixed working directory: assets/docs; .hidden/demo.svg/package.json/other.svg
+dir
+init
+create g empty
+create rect r 0 0 10 20
+create text t 1 2 "content"
+group g2 r t
+stats
+dir
+move g2 2 3
+undo
+dir
+redo
+stats
+help

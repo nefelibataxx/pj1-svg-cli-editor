@@ -7,7 +7,7 @@ import { createRuntime } from '../src/host/createRuntime.ts';
 import { ExtensionRegistry } from '../src/extensions/ExtensionRegistry.ts';
 import { PluginRegistrar } from '../src/host/PluginRegistrar.ts';
 import { PluginLoader } from '../src/host/PluginLoader.ts';
-import type { AttributeHandler, Shape, DirectoryAccess, DirectoryEntry } from '../src/api.ts';
+import { Command, Group, SvgDocument, type ShapeProvider, type ShapeInput, type AttributeHandler, type Shape, type DirectoryAccess, type DirectoryEntry, type TreeDecorator } from '../src/api.ts';
 import DirPlugin from '../plugins/dir/index.ts';
 
 test('box attributes are single undo units; protected children, nesting, conflicts and readback',async()=>{
@@ -58,6 +58,16 @@ test('optional commands and labels disappear when disabled; tree without decorat
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pj1-star-'));try {const file=path.join(dir,'saved.svg');full.cli.run(`save "${file}"`);assert.doesNotMatch(full.cli.run('tree').join('\n'),/ \*/);full.cli.run('set n label "changed"');assert.match(full.cli.run('tree').join('\n'),/ \*/);full.cli.run('undo');assert.doesNotMatch(full.cli.run('tree').join('\n'),/ \*/);}finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
+test('shape, command and decorator contract violations report errors without publishing mutations',async()=>{
+  const r=await createRuntime('none');r.cli.run('init');const before=r.session.document().fingerprint();
+  class WrongShape implements ShapeProvider { readonly name='probe';readonly priority=0;create(){return new Group('wrong-id');}supports(_input:ShapeInput){return false;}restore(){return new Group('wrong-id');} }
+  class WrongCommand extends Command {readonly name='bad-command';readonly help='bad-command';override create():Command{return undefined as unknown as Command;}override execute(){return[];} }
+  class WrongLabel implements TreeDecorator {readonly name='bad-label';decorate(){return 'bad\nlabel';} }
+  const batch=new ExtensionRegistry();batch.registerShape(new WrongShape());batch.registerCommand(new WrongCommand());batch.registerDecorator(new WrongLabel());r.registry.commit(batch);
+  assert.deepEqual(r.cli.run('create probe n'),['error: invalid shape provider result']);assert.equal(r.session.document().fingerprint(),before);
+  assert.deepEqual(r.cli.run('bad-command'),['error: invalid command result: bad-command']);assert.match(r.cli.run('tree')[0],/invalid tree decorator result: bad-label/);assert.equal(r.session.document().fingerprint(),before);
+});
+
 test('loader failure formats, rollback, continuation, options, disabled and invalid configuration',async()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'pj1-loader-')),registry=new ExtensionRegistry(),loader=new PluginLoader(new PluginRegistrar(registry));
   const fixture=(name:string,source:string,declared:string[])=>{const dir=path.join(root,name);fs.mkdirSync(dir);fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({name,type:'module',main:'./index.mjs',contributes:{decorators:declared}}));fs.writeFileSync(path.join(dir,'index.mjs'),source);return `./${name}`;};
@@ -68,7 +78,7 @@ test('loader failure formats, rollback, continuation, options, disabled and inva
     fixture('options',"class Label { name='options'; constructor(value){this.value=value;} decorate(){return this.value;} } export default class { activate(ctx,options){ctx.registerDecorator(new Label(options.label));} }",['options']);
     fs.writeFileSync(config,JSON.stringify({plugins:[{module:'./missing'},{module:'./no-default'},{module:'./mismatch'},{module:'./throw'},{module:'./good'},{module:'./duplicate'},{module:'./evaluation'},{module:'./dependency'},{module:'./disabled-missing',enabled:false},{module:'./options',options:{label:'option-ok'}}]}));
     const errors=await loader.load(config);assert.equal(errors.length,7);assert.equal(errors[0],'error: plugin not found: ./missing');assert.equal(errors[1],'error: plugin has no default export: ./no-default');assert.match(errors[2],/^error: plugin manifest mismatch: mismatch /);assert.equal(errors[3],'error: plugin failed to activate: throw (boom)');assert.equal(errors[4],'error: duplicate registration: decorators/good');assert.match(errors[5],/^error: plugin failed to activate: evaluation /);assert.match(errors[6],/^error: plugin failed to activate: dependency /);
-    assert.deepEqual(registry.names().decorators,['good','options']);assert.equal(registry.decorators[1].decorate(undefined,{document:(await createRuntime('none')).session.init(1,1) as never}),'option-ok');
+    assert.deepEqual(registry.names().decorators,['good','options']);assert.equal(registry.decorators[1].decorate(undefined,{document:new SvgDocument()}),'option-ok');
     fs.writeFileSync(config,'{');assert.deepEqual(await loader.load(config),['error: invalid plugin config']);fs.writeFileSync(config,'{"plugins":[{"module":1}]}');assert.deepEqual(await loader.load(config),['error: invalid plugin config']);
     const runtime=await createRuntime('config',config);assert.deepEqual(runtime.errors,['error: invalid plugin config']);assert.match(runtime.cli.run('init')[0],/created/);
   } finally {fs.rmSync(root,{recursive:true,force:true});}

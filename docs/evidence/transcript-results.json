@@ -1,0 +1,28 @@
+[
+  {
+    "case": "Phase1 compatibility",
+    "baseline": "final",
+    "identical": true,
+    "status": 1
+  },
+  {
+    "case": "cli-1",
+    "identical": true,
+    "status": 1
+  },
+  {
+    "case": "box",
+    "identical": true,
+    "status": 0
+  },
+  {
+    "case": "commands",
+    "identical": true,
+    "status": 0
+  },
+  {
+    "case": "historical box proof branches",
+    "identical": true,
+    "status": 0
+  }
+]

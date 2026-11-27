@@ -21,22 +21,26 @@ jobs:
         with:
           name: vscode-runtime-evidence
           path: docs/evidence/
-      - name: Record real evidence and create immutable release tags
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-p2]')
+      - name: Record real evidence and history-derived reports
+        if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[verify-p2]') || contains(github.event.head_commit.message, '[release-p2]'))
         run: |
           test -s docs/evidence/host-results.json
           test -s docs/evidence/vscode-svg-outline.png
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add docs/evidence
+          if ! git show-ref --verify --quiet refs/tags/final; then
+            git tag final 3f284f0abad0229a0918a50ee3f8e0beb0077af8
+          fi
+          node tools/metrics.mjs final HEAD
+          git add docs/evidence docs/metrics doc/transcript/expected
           if ! git diff --cached --quiet; then
             git commit -m 'Record real VSCode extension screenshots and host verification [skip ci]'
             git push origin HEAD:main
           fi
-          if ! git show-ref --verify --quiet refs/tags/final; then
-            git tag final 3f284f0abad0229a0918a50ee3f8e0beb0077af8
-            git push origin refs/tags/final
-          fi
+      - name: Create immutable release tags after successful verification
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-p2]')
+        run: |
+          git push origin refs/tags/final
           if git show-ref --verify --quiet refs/tags/p2; then
             echo 'p2 already exists; refusing to move an existing tag'
             exit 1

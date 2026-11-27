@@ -1,0 +1,40 @@
+[
+  {
+    "mode": "code",
+    "ref": "refs/heads/demo/box-code",
+    "commit": "b76fd57d60735bf75099f712573fef2381aedbd9",
+    "parent": "5c0a2a88c8e9b5e3d533b838f649591797c7a86d",
+    "changes": [
+      "A\tplugins/shape-box/Box.ts",
+      "A\tplugins/shape-box/BoxAttributeHandler.ts",
+      "A\tplugins/shape-box/BoxProvider.ts",
+      "A\tplugins/shape-box/BoxRect.ts",
+      "A\tplugins/shape-box/BoxText.ts",
+      "A\tplugins/shape-box/BoxTypeDecorator.ts",
+      "A\tplugins/shape-box/index.ts",
+      "A\tplugins/shape-box/package.json",
+      "M\tsrc/host/codePlugins.ts",
+      "A\ttest/box.test.ts"
+    ],
+    "invariant": "empty"
+  },
+  {
+    "mode": "config",
+    "ref": "refs/heads/demo/box-config",
+    "commit": "0858b3d15c3fd692a6e86ae80a0ca438f7ca972d",
+    "parent": "5c0a2a88c8e9b5e3d533b838f649591797c7a86d",
+    "changes": [
+      "M\tplugins.config.json",
+      "A\tplugins/shape-box/Box.ts",
+      "A\tplugins/shape-box/BoxAttributeHandler.ts",
+      "A\tplugins/shape-box/BoxProvider.ts",
+      "A\tplugins/shape-box/BoxRect.ts",
+      "A\tplugins/shape-box/BoxText.ts",
+      "A\tplugins/shape-box/BoxTypeDecorator.ts",
+      "A\tplugins/shape-box/index.ts",
+      "A\tplugins/shape-box/package.json",
+      "A\ttest/box.test.ts"
+    ],
+    "invariant": "empty"
+  }
+]
