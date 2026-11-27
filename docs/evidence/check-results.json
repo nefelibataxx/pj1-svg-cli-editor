@@ -1,6 +1,6 @@
 {
   "node": "v24.22.3",
-  "platform": "win32",
+  "platform": "linux",
   "passed": true,
   "stages": [
     {

@@ -2,7 +2,7 @@
   "method": "TypeScript AST; sum per function of 1 + if/conditional/loops/case/catch/&&/||/??; nested functions counted separately; excludes tests, declarations, vendor, tools and build outputs. VSCode separated.",
   "before": {
     "ref": "final",
-    "commit": "43cf4afffec0848af3fa2047f4187a9534d1659b",
+    "commit": "3f284f0abad0229a0918a50ee3f8e0beb0077af8",
     "categories": {
       "kernel": {
         "files": 45,
@@ -402,7 +402,7 @@
   },
   "after": {
     "ref": "HEAD",
-    "commit": "79ae522cff5e8c9374bc66a8c86ee2d10c74422d",
+    "commit": "89b66ec64a75456617dec633d3390f909465882e",
     "categories": {
       "kernel": {
         "files": 28,

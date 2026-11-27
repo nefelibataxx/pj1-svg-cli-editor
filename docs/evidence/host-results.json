@@ -1,0 +1,13 @@
+{
+  "host": "Visual Studio Code",
+  "version": "1.148.0",
+  "badge": true,
+  "nonSvg": true,
+  "directory": true,
+  "hierarchy": true,
+  "selectionLine": 3,
+  "editUpdate": true,
+  "incompleteSafe": true,
+  "fileUnchanged": true,
+  "screenshots": true
+}
