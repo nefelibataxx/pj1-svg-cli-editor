@@ -1,0 +1,955 @@
+{
+  "method": "TypeScript AST; sum per function of 1 + if/conditional/loops/case/catch/&&/||/??; nested functions counted separately; excludes tests, declarations, vendor, tools and build outputs. VSCode separated.",
+  "before": {
+    "ref": "final",
+    "commit": "43cf4afffec0848af3fa2047f4187a9534d1659b",
+    "categories": {
+      "kernel": {
+        "files": 45,
+        "lines": 807,
+        "functions": 204,
+        "cyclomatic": 370
+      },
+      "assembly": {
+        "files": 1,
+        "lines": 9,
+        "functions": 0,
+        "cyclomatic": 0
+      },
+      "plugins": {
+        "files": 0,
+        "lines": 0,
+        "functions": 0,
+        "cyclomatic": 0
+      },
+      "vscode": {
+        "files": 0,
+        "lines": 0,
+        "functions": 0,
+        "cyclomatic": 0
+      }
+    },
+    "files": [
+      {
+        "file": "src/application/Arguments.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 6,
+        "cyclomatic": 10,
+        "responsibility": "执行用例、事务与历史 (Arguments)"
+      },
+      {
+        "file": "src/application/Command.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "执行用例、事务与历史 (Command)"
+      },
+      {
+        "file": "src/application/DocumentStore.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "执行用例、事务与历史 (DocumentStore)"
+      },
+      {
+        "file": "src/application/EditCommand.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "执行用例、事务与历史 (EditCommand)"
+      },
+      {
+        "file": "src/application/History.ts",
+        "category": "kernel",
+        "lines": 29,
+        "functions": 4,
+        "cyclomatic": 8,
+        "responsibility": "执行用例、事务与历史 (History)"
+      },
+      {
+        "file": "src/application/Session.ts",
+        "category": "kernel",
+        "lines": 40,
+        "functions": 9,
+        "cyclomatic": 14,
+        "responsibility": "执行用例、事务与历史 (Session)"
+      },
+      {
+        "file": "src/cli/Cli.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 2,
+        "cyclomatic": 5,
+        "responsibility": "输入分词、命令路由与终端 (Cli)"
+      },
+      {
+        "file": "src/cli/CommandRouter.ts",
+        "category": "kernel",
+        "lines": 43,
+        "functions": 21,
+        "cyclomatic": 22,
+        "responsibility": "输入分词、命令路由与终端 (CommandRouter)"
+      },
+      {
+        "file": "src/cli/Repl.ts",
+        "category": "kernel",
+        "lines": 28,
+        "functions": 3,
+        "cyclomatic": 15,
+        "responsibility": "输入分词、命令路由与终端 (Repl)"
+      },
+      {
+        "file": "src/cli/Tokenizer.ts",
+        "category": "kernel",
+        "lines": 16,
+        "functions": 1,
+        "cyclomatic": 12,
+        "responsibility": "输入分词、命令路由与终端 (Tokenizer)"
+      },
+      {
+        "file": "src/commands/AddToCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (AddToCommand)"
+      },
+      {
+        "file": "src/commands/BackCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (BackCommand)"
+      },
+      {
+        "file": "src/commands/CanvasCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 2,
+        "responsibility": "Phase 1具体命令 (CanvasCommand)"
+      },
+      {
+        "file": "src/commands/CreateCommand.ts",
+        "category": "kernel",
+        "lines": 16,
+        "functions": 2,
+        "cyclomatic": 6,
+        "responsibility": "Phase 1具体命令 (CreateCommand)"
+      },
+      {
+        "file": "src/commands/DeleteCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (DeleteCommand)"
+      },
+      {
+        "file": "src/commands/FrontCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (FrontCommand)"
+      },
+      {
+        "file": "src/commands/GroupCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 2,
+        "responsibility": "Phase 1具体命令 (GroupCommand)"
+      },
+      {
+        "file": "src/commands/HelpCommand.ts",
+        "category": "kernel",
+        "lines": 21,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (HelpCommand)"
+      },
+      {
+        "file": "src/commands/InitCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 3,
+        "responsibility": "Phase 1具体命令 (InitCommand)"
+      },
+      {
+        "file": "src/commands/MoveCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (MoveCommand)"
+      },
+      {
+        "file": "src/commands/ReadCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (ReadCommand)"
+      },
+      {
+        "file": "src/commands/RedoCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (RedoCommand)"
+      },
+      {
+        "file": "src/commands/SaveCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (SaveCommand)"
+      },
+      {
+        "file": "src/commands/ScaleCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (ScaleCommand)"
+      },
+      {
+        "file": "src/commands/SetCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (SetCommand)"
+      },
+      {
+        "file": "src/commands/ShowCommand.ts",
+        "category": "kernel",
+        "lines": 6,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (ShowCommand)"
+      },
+      {
+        "file": "src/commands/TreeCommand.ts",
+        "category": "kernel",
+        "lines": 6,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (TreeCommand)"
+      },
+      {
+        "file": "src/commands/UndoCommand.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (UndoCommand)"
+      },
+      {
+        "file": "src/commands/UngroupCommand.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "Phase 1具体命令 (UngroupCommand)"
+      },
+      {
+        "file": "src/domain/Circle.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "封装图形与文档不变量 (Circle)"
+      },
+      {
+        "file": "src/domain/Ellipse.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "封装图形与文档不变量 (Ellipse)"
+      },
+      {
+        "file": "src/domain/GeometryShape.ts",
+        "category": "kernel",
+        "lines": 34,
+        "functions": 8,
+        "cyclomatic": 13,
+        "responsibility": "封装图形与文档不变量 (GeometryShape)"
+      },
+      {
+        "file": "src/domain/Group.ts",
+        "category": "kernel",
+        "lines": 24,
+        "functions": 10,
+        "cyclomatic": 16,
+        "responsibility": "封装图形与文档不变量 (Group)"
+      },
+      {
+        "file": "src/domain/Line.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "封装图形与文档不变量 (Line)"
+      },
+      {
+        "file": "src/domain/Rect.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "封装图形与文档不变量 (Rect)"
+      },
+      {
+        "file": "src/domain/Shape.ts",
+        "category": "kernel",
+        "lines": 34,
+        "functions": 11,
+        "cyclomatic": 22,
+        "responsibility": "封装图形与文档不变量 (Shape)"
+      },
+      {
+        "file": "src/domain/SvgDocument.ts",
+        "category": "kernel",
+        "lines": 94,
+        "functions": 37,
+        "cyclomatic": 62,
+        "responsibility": "封装图形与文档不变量 (SvgDocument)"
+      },
+      {
+        "file": "src/domain/Text.ts",
+        "category": "kernel",
+        "lines": 14,
+        "functions": 5,
+        "cyclomatic": 6,
+        "responsibility": "封装图形与文档不变量 (Text)"
+      },
+      {
+        "file": "src/factory/ShapeFactory.ts",
+        "category": "kernel",
+        "lines": 46,
+        "functions": 13,
+        "cyclomatic": 23,
+        "responsibility": "按注册能力创建与读回图形 (ShapeFactory)"
+      },
+      {
+        "file": "src/factory/ShapeProvider.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "按注册能力创建与读回图形 (module)"
+      },
+      {
+        "file": "src/infrastructure/FileDocumentStore.ts",
+        "category": "kernel",
+        "lines": 25,
+        "functions": 3,
+        "cyclomatic": 6,
+        "responsibility": "XML及文件系统适配 (FileDocumentStore)"
+      },
+      {
+        "file": "src/infrastructure/SvgCodec.ts",
+        "category": "kernel",
+        "lines": 97,
+        "functions": 21,
+        "cyclomatic": 59,
+        "responsibility": "XML及文件系统适配 (SvgCodec)"
+      },
+      {
+        "file": "src/infrastructure/TransformNormalizer.ts",
+        "category": "kernel",
+        "lines": 19,
+        "functions": 2,
+        "cyclomatic": 17,
+        "responsibility": "XML及文件系统适配 (TransformNormalizer)"
+      },
+      {
+        "file": "src/infrastructure/XmlElement.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 7,
+        "cyclomatic": 7,
+        "responsibility": "XML及文件系统适配 (XmlElement)"
+      },
+      {
+        "file": "src/main.ts",
+        "category": "assembly",
+        "lines": 9,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "组合或公开API (module)"
+      },
+      {
+        "file": "src/presentation/TreeRenderer.ts",
+        "category": "kernel",
+        "lines": 23,
+        "functions": 7,
+        "cyclomatic": 11,
+        "responsibility": "生成结构树和明细 (TreeRenderer)"
+      }
+    ]
+  },
+  "after": {
+    "ref": "HEAD",
+    "commit": "0193e93857330604896be1c8e8dcd22d160063cb",
+    "categories": {
+      "kernel": {
+        "files": 27,
+        "lines": 686,
+        "functions": 176,
+        "cyclomatic": 349
+      },
+      "assembly": {
+        "files": 5,
+        "lines": 100,
+        "functions": 16,
+        "cyclomatic": 60
+      },
+      "plugins": {
+        "files": 28,
+        "lines": 373,
+        "functions": 97,
+        "cyclomatic": 118
+      },
+      "vscode": {
+        "files": 5,
+        "lines": 74,
+        "functions": 12,
+        "cyclomatic": 25
+      }
+    },
+    "files": [
+      {
+        "file": "plugins/builtin-commands/AddToCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (AddToCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/BackCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (BackCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/CanvasCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (CanvasCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/CreateCommand.ts",
+        "category": "plugins",
+        "lines": 20,
+        "functions": 4,
+        "cyclomatic": 8,
+        "responsibility": "提供注册的扩展能力 (CreateCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/DeleteCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (DeleteCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/FrontCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (FrontCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/GroupCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (GroupCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/HelpCommand.ts",
+        "category": "plugins",
+        "lines": 29,
+        "functions": 4,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (HelpCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/InitCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 5,
+        "responsibility": "提供注册的扩展能力 (InitCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/MoveCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (MoveCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/ReadCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (ReadCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/RedoCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (RedoCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/SaveCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (SaveCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/ScaleCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (ScaleCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/SetCommand.ts",
+        "category": "plugins",
+        "lines": 14,
+        "functions": 4,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (SetCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/ShowCommand.ts",
+        "category": "plugins",
+        "lines": 12,
+        "functions": 4,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (ShowCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/TreeCommand.ts",
+        "category": "plugins",
+        "lines": 12,
+        "functions": 4,
+        "cyclomatic": 4,
+        "responsibility": "提供注册的扩展能力 (TreeCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/UndoCommand.ts",
+        "category": "plugins",
+        "lines": 9,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (UndoCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/UngroupCommand.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (UngroupCommand)"
+      },
+      {
+        "file": "plugins/builtin-commands/index.ts",
+        "category": "plugins",
+        "lines": 45,
+        "functions": 2,
+        "cyclomatic": 2,
+        "responsibility": "提供注册的扩展能力 (BuiltinCommandsPlugin)"
+      },
+      {
+        "file": "plugins/builtin-shapes/Circle.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (Circle)"
+      },
+      {
+        "file": "plugins/builtin-shapes/Ellipse.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (Ellipse)"
+      },
+      {
+        "file": "plugins/builtin-shapes/GroupProvider.ts",
+        "category": "plugins",
+        "lines": 11,
+        "functions": 4,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (GroupProvider)"
+      },
+      {
+        "file": "plugins/builtin-shapes/Line.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (Line)"
+      },
+      {
+        "file": "plugins/builtin-shapes/PrimitiveProvider.ts",
+        "category": "plugins",
+        "lines": 24,
+        "functions": 6,
+        "cyclomatic": 16,
+        "responsibility": "提供注册的扩展能力 (PrimitiveProvider)"
+      },
+      {
+        "file": "plugins/builtin-shapes/Rect.ts",
+        "category": "plugins",
+        "lines": 8,
+        "functions": 3,
+        "cyclomatic": 3,
+        "responsibility": "提供注册的扩展能力 (Rect)"
+      },
+      {
+        "file": "plugins/builtin-shapes/Text.ts",
+        "category": "plugins",
+        "lines": 14,
+        "functions": 5,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (Text)"
+      },
+      {
+        "file": "plugins/builtin-shapes/index.ts",
+        "category": "plugins",
+        "lines": 18,
+        "functions": 6,
+        "cyclomatic": 6,
+        "responsibility": "提供注册的扩展能力 (BuiltinShapesPlugin)"
+      },
+      {
+        "file": "src/api.ts",
+        "category": "kernel",
+        "lines": 14,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "组合或公开API (module)"
+      },
+      {
+        "file": "src/application/Arguments.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 6,
+        "cyclomatic": 10,
+        "responsibility": "执行用例、事务与历史 (Arguments)"
+      },
+      {
+        "file": "src/application/Command.ts",
+        "category": "kernel",
+        "lines": 11,
+        "functions": 2,
+        "cyclomatic": 2,
+        "responsibility": "执行用例、事务与历史 (Command)"
+      },
+      {
+        "file": "src/application/DocumentStore.ts",
+        "category": "kernel",
+        "lines": 5,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "执行用例、事务与历史 (DocumentStore)"
+      },
+      {
+        "file": "src/application/EditCommand.ts",
+        "category": "kernel",
+        "lines": 8,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "执行用例、事务与历史 (EditCommand)"
+      },
+      {
+        "file": "src/application/History.ts",
+        "category": "kernel",
+        "lines": 29,
+        "functions": 4,
+        "cyclomatic": 8,
+        "responsibility": "执行用例、事务与历史 (History)"
+      },
+      {
+        "file": "src/application/Session.ts",
+        "category": "kernel",
+        "lines": 47,
+        "functions": 10,
+        "cyclomatic": 15,
+        "responsibility": "执行用例、事务与历史 (Session)"
+      },
+      {
+        "file": "src/cli/Cli.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 2,
+        "cyclomatic": 5,
+        "responsibility": "输入分词、命令路由与终端 (Cli)"
+      },
+      {
+        "file": "src/cli/CommandRouter.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 3,
+        "cyclomatic": 6,
+        "responsibility": "输入分词、命令路由与终端 (CommandRouter)"
+      },
+      {
+        "file": "src/cli/Repl.ts",
+        "category": "kernel",
+        "lines": 28,
+        "functions": 3,
+        "cyclomatic": 15,
+        "responsibility": "输入分词、命令路由与终端 (Repl)"
+      },
+      {
+        "file": "src/cli/Tokenizer.ts",
+        "category": "kernel",
+        "lines": 16,
+        "functions": 1,
+        "cyclomatic": 12,
+        "responsibility": "输入分词、命令路由与终端 (Tokenizer)"
+      },
+      {
+        "file": "src/domain/GeometryShape.ts",
+        "category": "kernel",
+        "lines": 34,
+        "functions": 8,
+        "cyclomatic": 13,
+        "responsibility": "封装图形与文档不变量 (GeometryShape)"
+      },
+      {
+        "file": "src/domain/Group.ts",
+        "category": "kernel",
+        "lines": 28,
+        "functions": 13,
+        "cyclomatic": 19,
+        "responsibility": "封装图形与文档不变量 (Group)"
+      },
+      {
+        "file": "src/domain/Shape.ts",
+        "category": "kernel",
+        "lines": 37,
+        "functions": 14,
+        "cyclomatic": 25,
+        "responsibility": "封装图形与文档不变量 (Shape)"
+      },
+      {
+        "file": "src/domain/SvgDocument.ts",
+        "category": "kernel",
+        "lines": 100,
+        "functions": 41,
+        "cyclomatic": 67,
+        "responsibility": "封装图形与文档不变量 (SvgDocument)"
+      },
+      {
+        "file": "src/extensions/AttributeHandler.ts",
+        "category": "kernel",
+        "lines": 7,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
+        "file": "src/extensions/BuiltinServices.ts",
+        "category": "kernel",
+        "lines": 10,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
+        "file": "src/extensions/ExtensionRegistry.ts",
+        "category": "kernel",
+        "lines": 43,
+        "functions": 19,
+        "cyclomatic": 37,
+        "responsibility": "公开扩展契约及注册调用 (ExtensionRegistry)"
+      },
+      {
+        "file": "src/extensions/PluginContext.ts",
+        "category": "kernel",
+        "lines": 12,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
+        "file": "src/extensions/ShapeProvider.ts",
+        "category": "kernel",
+        "lines": 9,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
+        "file": "src/extensions/TreeDecorator.ts",
+        "category": "kernel",
+        "lines": 4,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "公开扩展契约及注册调用 (module)"
+      },
+      {
+        "file": "src/factory/ShapeFactory.ts",
+        "category": "kernel",
+        "lines": 23,
+        "functions": 7,
+        "cyclomatic": 12,
+        "responsibility": "按注册能力创建与读回图形 (ShapeFactory)"
+      },
+      {
+        "file": "src/host/PluginLoader.ts",
+        "category": "assembly",
+        "lines": 37,
+        "functions": 3,
+        "cyclomatic": 29,
+        "responsibility": "默认装配与插件加载校验 (PluginLoader)"
+      },
+      {
+        "file": "src/host/PluginRegistrar.ts",
+        "category": "assembly",
+        "lines": 25,
+        "functions": 4,
+        "cyclomatic": 20,
+        "responsibility": "默认装配与插件加载校验 (PluginRegistrar)"
+      },
+      {
+        "file": "src/host/codePlugins.ts",
+        "category": "assembly",
+        "lines": 2,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "默认装配与插件加载校验 (module)"
+      },
+      {
+        "file": "src/host/createRuntime.ts",
+        "category": "assembly",
+        "lines": 27,
+        "functions": 8,
+        "cyclomatic": 10,
+        "responsibility": "默认装配与插件加载校验 (module)"
+      },
+      {
+        "file": "src/infrastructure/FileDocumentStore.ts",
+        "category": "kernel",
+        "lines": 25,
+        "functions": 3,
+        "cyclomatic": 6,
+        "responsibility": "XML及文件系统适配 (FileDocumentStore)"
+      },
+      {
+        "file": "src/infrastructure/SvgCodec.ts",
+        "category": "kernel",
+        "lines": 91,
+        "functions": 20,
+        "cyclomatic": 53,
+        "responsibility": "XML及文件系统适配 (SvgCodec)"
+      },
+      {
+        "file": "src/infrastructure/TransformNormalizer.ts",
+        "category": "kernel",
+        "lines": 19,
+        "functions": 2,
+        "cyclomatic": 17,
+        "responsibility": "XML及文件系统适配 (TransformNormalizer)"
+      },
+      {
+        "file": "src/infrastructure/XmlElement.ts",
+        "category": "kernel",
+        "lines": 13,
+        "functions": 7,
+        "cyclomatic": 7,
+        "responsibility": "XML及文件系统适配 (XmlElement)"
+      },
+      {
+        "file": "src/main.ts",
+        "category": "assembly",
+        "lines": 9,
+        "functions": 0,
+        "cyclomatic": 0,
+        "responsibility": "组合或公开API (module)"
+      },
+      {
+        "file": "src/presentation/TreeRenderer.ts",
+        "category": "kernel",
+        "lines": 34,
+        "functions": 10,
+        "cyclomatic": 19,
+        "responsibility": "生成结构树和明细 (TreeRenderer)"
+      },
+      {
+        "file": "vscode-extension/src/OutlineNode.ts",
+        "category": "vscode",
+        "lines": 15,
+        "functions": 5,
+        "cyclomatic": 5,
+        "responsibility": "SVG编辑器界面适配 (OutlineNode)"
+      },
+      {
+        "file": "vscode-extension/src/SvgDocumentSymbolProvider.ts",
+        "category": "vscode",
+        "lines": 16,
+        "functions": 2,
+        "cyclomatic": 3,
+        "responsibility": "SVG编辑器界面适配 (SvgDocumentSymbolProvider)"
+      },
+      {
+        "file": "vscode-extension/src/SvgFileDecorationProvider.ts",
+        "category": "vscode",
+        "lines": 11,
+        "functions": 1,
+        "cyclomatic": 7,
+        "responsibility": "SVG编辑器界面适配 (SvgFileDecorationProvider)"
+      },
+      {
+        "file": "vscode-extension/src/SvgOutlineParser.ts",
+        "category": "vscode",
+        "lines": 21,
+        "functions": 3,
+        "cyclomatic": 9,
+        "responsibility": "SVG编辑器界面适配 (SvgOutlineParser)"
+      },
+      {
+        "file": "vscode-extension/src/extension.ts",
+        "category": "vscode",
+        "lines": 11,
+        "functions": 1,
+        "cyclomatic": 1,
+        "responsibility": "SVG编辑器界面适配 (module)"
+      }
+    ]
+  }
+}
