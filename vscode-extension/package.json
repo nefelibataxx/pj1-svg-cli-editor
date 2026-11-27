@@ -1,0 +1,8 @@
+{
+  "name": "pj1-svg-tools", "displayName": "PJ1 SVG Tools", "publisher": "pj1",
+  "version": "0.2.0", "description": "SVG Explorer badges and native Outline symbols",
+  "engines": { "vscode": "^1.85.0" }, "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"], "categories": ["Other"],
+  "scripts": { "build": "node ../tools/build-extension.mjs", "test": "node --test test/*.test.cjs" },
+  "files": ["dist/**", "vendor/**", "package.json", "README.md"]
+}
