@@ -1,0 +1,1 @@
+{"name":"@svgframe/plugin-dir","type":"module","main":"./index.ts","contributes":{"commands":["dir"]},"scripts":{"test":"node --test ../../test/dir.test.ts"}}
