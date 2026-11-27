@@ -14,6 +14,11 @@ export class SvgDocument {
   get rootAttributes(): Record<string, string> { return { ...this.#rootAttributes }; }
   get children(): readonly Shape[] { return this.#root.children; }
   get count(): number { return this.all().length; }
+  fingerprint(): string {
+    const attrs = (a: Record<string, string>) => Object.entries(a).sort(([x], [y]) => x.localeCompare(y));
+    const node = (s: Shape): unknown => [s.id, s.tag, s.kind, attrs(s.attributes), s.text, s.children.map(node)];
+    return JSON.stringify([this.width, this.height, attrs(this.rootAttributes), this.children.map(node)]);
+  }
   resize(width: number, height: number): void {
     if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) throw new Error('canvas dimensions must be positive');
     this.#width = width; this.#height = height;
@@ -71,6 +76,7 @@ export class SvgDocument {
   ungroup(id: string): void {
     const shape = this.find(id);
     if (!(shape instanceof Group)) throw new Error(`not a container: ${id}`);
+    if (!shape.ungroupable) throw new Error(`cannot ungroup composite shape: ${id}`);
     const parent = this.parent(shape);
     if (parent === this.#root) throw new Error(`cannot ungroup top-level container: ${id}`);
     const index = parent.remove(shape);

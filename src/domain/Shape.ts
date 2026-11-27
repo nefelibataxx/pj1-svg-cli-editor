@@ -8,6 +8,9 @@ export abstract class Shape {
   }
   get id(): string { return this.#id; }
   abstract get tag(): string;
+  get kind(): string { return this.tag; }
+  get isContainer(): boolean { return false; }
+  get ungroupable(): boolean { return false; }
   get children(): readonly Shape[] { return []; }
   get text(): string | undefined { return undefined; }
   get attributes(): Record<string, string> { return Object.fromEntries(this.#attributes); }

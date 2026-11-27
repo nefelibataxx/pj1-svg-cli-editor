@@ -1,7 +1,6 @@
 import sax from '../../vendor/sax/lib/sax.js';
 import { SvgDocument } from '../domain/SvgDocument.ts';
 import type { Shape } from '../domain/Shape.ts';
-import { Group } from '../domain/Group.ts';
 import { ShapeFactory } from '../factory/ShapeFactory.ts';
 import { XmlElement } from './XmlElement.ts';
 import { TransformNormalizer } from './TransformNormalizer.ts';
@@ -9,7 +8,7 @@ import { TransformNormalizer } from './TransformNormalizer.ts';
 export class SvgCodec {
   readonly #factory: ShapeFactory;
   readonly #transforms = new TransformNormalizer();
-  constructor(factory = new ShapeFactory()) { this.#factory = factory; }
+  constructor(factory: ShapeFactory) { this.#factory = factory; }
   decode(source: string): { document: SvgDocument; warnings: string[] } {
     const root = this.parse(source);
     if (root.name !== 'svg') throw new Error('expected <svg> root');
@@ -36,12 +35,7 @@ export class SvgCodec {
         id = `${node.name}${serial}`; used.add(id);
         warnings.push(`warning: assigned id ${id} to unnamed <${node.name}>`);
       }
-      const shape = this.#factory.fromSvg(node.name, id, attributes, node.text);
-      if (shape instanceof Group) {
-        if (node.text.trim()) throw new Error('non-whitespace text in container');
-        node.children.forEach(child => shape.insert(build(child)));
-      } else if (node.children.length) throw new Error(`nested elements are not supported in <${node.name}>`);
-      else if (shape.text === undefined && node.text.trim()) throw new Error(`unexpected text in <${node.name}>`);
+      const shape = this.#factory.fromSvg({ tag: node.name, id, attributes, text: node.text, children: node.children.map(build) });
       this.#transforms.apply(shape, attributes.transform);
       return shape;
     };

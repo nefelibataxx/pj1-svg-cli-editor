@@ -1,0 +1,28 @@
+{
+  "name": "@svgframe/builtin-commands",
+  "type": "module",
+  "main": "./index.ts",
+  "contributes": {
+    "commands": [
+      "create",
+      "delete",
+      "move",
+      "scale",
+      "set",
+      "group",
+      "ungroup",
+      "addto",
+      "front",
+      "back",
+      "init",
+      "read",
+      "save",
+      "canvas",
+      "tree",
+      "show",
+      "help",
+      "undo",
+      "redo"
+    ]
+  }
+}

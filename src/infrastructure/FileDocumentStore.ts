@@ -6,7 +6,7 @@ import type { SvgDocument } from '../domain/SvgDocument.ts';
 import { SvgCodec } from './SvgCodec.ts';
 export class FileDocumentStore extends DocumentStore {
   readonly #codec: SvgCodec;
-  constructor(codec = new SvgCodec()) { super(); this.#codec = codec; }
+  constructor(codec: SvgCodec) { super(); this.#codec = codec; }
   override read(file: string): { document: SvgDocument; warnings: string[] } {
     let source: string;
     try { source = fs.readFileSync(file, 'utf8'); }

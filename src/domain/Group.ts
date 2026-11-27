@@ -3,12 +3,16 @@ export class Group extends Shape {
   readonly #children: Shape[] = [];
   constructor(id: string, attributes: Record<string, string> = {}) { super(id, attributes); }
   override get tag(): string { return 'g'; }
+  override get isContainer(): boolean { return true; }
+  override get ungroupable(): boolean { return true; }
+  assertDetachable(_shape: Shape): void { /* Ordinary groups do not own protected parts. */ }
   override get children(): readonly Shape[] { return [...this.#children]; }
   insert(shape: Shape, index = this.#children.length): void {
     if (shape === this || this.containsIn(shape, this)) throw new Error(`cannot group a container into its own descendant: ${shape.id}`);
     this.#children.splice(index, 0, shape);
   }
   remove(shape: Shape): number {
+    this.assertDetachable(shape);
     const index = this.#children.indexOf(shape);
     if (index < 0) throw new Error(`no such shape: ${shape.id}`);
     this.#children.splice(index, 1); return index;

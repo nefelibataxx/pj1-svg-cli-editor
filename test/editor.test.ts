@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Cli } from '../src/cli/Cli.ts';
-import { Session } from '../src/application/Session.ts';
+import { TestSession as Session } from './Support.ts';
 import { MemoryDocumentStore } from './MemoryDocumentStore.ts';
-import { SvgCodec } from '../src/infrastructure/SvgCodec.ts';
+import { TestCodec as SvgCodec } from './Support.ts';
 
 class Fixture {
   readonly store = new MemoryDocumentStore();

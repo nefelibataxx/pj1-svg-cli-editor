@@ -4,9 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { SvgCodec } from '../src/infrastructure/SvgCodec.ts';
-import { FileDocumentStore } from '../src/infrastructure/FileDocumentStore.ts';
-import { Session } from '../src/application/Session.ts';
+import { TestCodec as SvgCodec, TestStore as FileDocumentStore, TestSession as Session } from './Support.ts';
 import { Cli } from '../src/cli/Cli.ts';
 import { MemoryDocumentStore } from './MemoryDocumentStore.ts';
 

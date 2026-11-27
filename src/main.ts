@@ -1,9 +1,9 @@
-import { ShapeFactory } from './factory/ShapeFactory.ts';
-import { SvgCodec } from './infrastructure/SvgCodec.ts';
-import { FileDocumentStore } from './infrastructure/FileDocumentStore.ts';
-import { Session } from './application/Session.ts';
-import { CommandRouter } from './cli/CommandRouter.ts';
-import { Cli } from './cli/Cli.ts';
+import { createRuntime } from './host/createRuntime.ts';
 import { Repl } from './cli/Repl.ts';
-const factory = new ShapeFactory();
-await new Repl(new Cli(new Session(new FileDocumentStore(new SvgCodec(factory))), new CommandRouter(factory))).start(process.argv.slice(2));
+const args = process.argv.slice(2); let mode: 'code' | 'none' | 'config' = 'code'; let config: string | undefined;
+const configIndex = args.indexOf('--config');
+if (configIndex >= 0) { mode = 'config'; config = args[configIndex + 1]; args.splice(configIndex, config === undefined ? 1 : 2); }
+const noneIndex = args.indexOf('--no-plugins'); if (noneIndex >= 0) { mode = 'none'; args.splice(noneIndex, 1); }
+const runtime = await createRuntime(mode, config);
+for (const error of runtime.errors) console.error(error);
+await new Repl(runtime.cli).start(args);

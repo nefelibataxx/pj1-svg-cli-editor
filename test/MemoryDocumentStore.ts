@@ -1,6 +1,6 @@
 import { DocumentStore } from '../src/application/DocumentStore.ts';
 import type { SvgDocument } from '../src/domain/SvgDocument.ts';
-import { SvgCodec } from '../src/infrastructure/SvgCodec.ts';
+import { TestCodec as SvgCodec } from './Support.ts';
 export class MemoryDocumentStore extends DocumentStore {
   readonly #files = new Map<string, string>();
   readonly #codec = new SvgCodec();
