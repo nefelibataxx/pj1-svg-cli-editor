@@ -1,0 +1,1 @@
+{"name":"@svgframe/plugin-tree-star","type":"module","main":"./index.ts","contributes":{"decorators":["modified-star"]},"scripts":{"test":"node --test ../../test/star.test.ts"}}
