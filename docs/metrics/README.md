@@ -1,6 +1,6 @@
 # 从 Git 历史生成的指标
 
-生成命令：`node tools/metrics.mjs final HEAD`。源码提交：fe023cec163f6e91a1a96d1f7e4590243c5fea28；基线：3f284f0abad0229a0918a50ee3f8e0beb0077af8。
+生成命令：`node tools/metrics.mjs final HEAD`。源码提交：a9271875fc7245f9bbb620faae13f923da9ff92f；基线：3f284f0abad0229a0918a50ee3f8e0beb0077af8。
 
 | 分类 | 文件数 | 行数 | 圈复杂度总和 | 复杂度增量 |
 |---|---:|---:|---:|---:|

@@ -1,6 +1,9 @@
 {
   "host": "Visual Studio Code",
   "version": "1.148.0",
+  "platform": "linux",
+  "runId": "45973758105",
+  "sourceCommit": "a9271875fc7245f9bbb620faae13f923da9ff92f",
   "badge": true,
   "nonSvg": true,
   "directory": true,
@@ -9,5 +12,19 @@
   "editUpdate": true,
   "incompleteSafe": true,
   "fileUnchanged": true,
-  "screenshots": true
+  "screenshots": true,
+  "images": {
+    "vscode-svg-outline.png": {
+      "bytes": 136860,
+      "sha256": "32901b33faa07b3c1a6534bd5f4482541661fb40b2fd586af5760c59485f6575"
+    },
+    "vscode-svg-badge.png": {
+      "bytes": 136441,
+      "sha256": "b3ce6f7374334732ef357f242d66868c9126a2bb76e7a103b1676e9e1bd3051c"
+    },
+    "vscode-svg-incomplete.png": {
+      "bytes": 93811,
+      "sha256": "8198eba3b78e4092c79f25a6cafb80c674ac8f53219e1f93b1c11e27e5d87d3a"
+    }
+  }
 }
